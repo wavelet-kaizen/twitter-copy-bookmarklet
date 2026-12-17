@@ -33,6 +33,8 @@ export class LoadingManager {
       'animation-iteration-count: infinite;',
       'animation-duration: 0.75s;',
       'position: fixed;',
+      'z-index: 2147483647;',
+      'pointer-events: none;',
       'left: 40%;',
       'top: 40%;',
       '}'
@@ -52,18 +54,13 @@ export class LoadingManager {
   }
 
   private static createLoadingElement(): void {
-    const reactRoot = document.querySelector('#react-root');
-    if (!reactRoot) {
-      console.warn('React root element not found');
-      return;
-    }
-
+    const container = document.querySelector('#react-root') ?? document.body;
     const circleArea = document.createElement('div');
     circleArea.classList.add(this.LOADING_ID);
 
     const svg = this.createSvgElement();
     circleArea.appendChild(svg);
-    reactRoot.appendChild(circleArea);
+    container.appendChild(circleArea);
   }
 
   private static createSvgElement(): SVGSVGElement {

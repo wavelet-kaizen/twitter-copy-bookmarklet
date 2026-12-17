@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Twitter Copy NG Level 0
 // @namespace    https://github.com/wavelet-kaizen/twitter-copy-bookmarklet
-// @version      4.1.0
+// @version      4.1.1
 // @description  Copy X/Twitter post text to clipboard with the same formatter as the bookmarklet.
 // @author       wavelet-kaizen
 // @match        https://x.com/*
@@ -355,6 +355,13 @@ function getUserConfig() {
 function _createForOfIteratorHelperLoose(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (t) return (t = t.call(r)).next.bind(t); if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var o = 0; return function () { return o >= r.length ? { done: !0 } : { done: !1, value: r[o++] }; }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i.return) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+var bearerPattern = new RegExp("[\"'`](Bearer A{6,}[a-zA-Z0-9%+_./=~-]+)[\"'`]");
+var startupPattern = new RegExp("^https:\\/\\/abs\\.twimg\\.com\\/x-web\\/x-web\\/assets\\/startup-\\w+\\.js$");
+var entryPattern = new RegExp("https:\\/\\/abs\\.twimg\\.com\\/x-web\\/x-web\\/entry-client-[\\w-]+\\.js");
 var TokenExtractor = /*#__PURE__*/function () {
   function TokenExtractor() {}
   /**
@@ -380,16 +387,105 @@ var TokenExtractor = /*#__PURE__*/function () {
     if (pageWindow === void 0) {
       pageWindow = window;
     }
-    try {
-      return this.getModuleParameter(undefined, 'Bearer A', new RegExp("[\" ](Bearer AAAAAA[^\"]+)\""), pageWindow);
-    } catch (error) {
-      console.error('Bearer token extraction failed:', error);
-      return '';
+    return this.getModuleParameter(undefined, 'Bearer A', bearerPattern, pageWindow);
+  };
+  TokenExtractor.resolveBearerToken = /*#__PURE__*/function () {
+    var _resolveBearerToken = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee(pageWindow, documentRef) {
+      var _a, _b, _c, _d, _e, _f, existing, resources, scripts, sources, startup, entry, _source, path, source;
+      return _regenerator().w(function (_context) {
+        while (1) switch (_context.n) {
+          case 0:
+            existing = this.extractBearerToken(pageWindow);
+            if (!existing) {
+              _context.n = 1;
+              break;
+            }
+            return _context.a(2, existing);
+          case 1:
+            // x-web は ES モジュールとして startup を読み込む。
+            resources = (_c = (_b = (_a = pageWindow.performance) === null || _a === void 0 ? void 0 : _a.getEntriesByType) === null || _b === void 0 ? void 0 : _b.call(_a, 'resource').map(function (item) {
+              return item.name;
+            })) !== null && _c !== void 0 ? _c : [];
+            scripts = Array.from(documentRef.scripts, function (script) {
+              return script.src || script.textContent || '';
+            });
+            sources = [].concat(resources, scripts);
+            startup = sources.find(function (url) {
+              return startupPattern.test(url);
+            });
+            if (startup) {
+              _context.n = 5;
+              break;
+            }
+            // Resource Timing に記録が残っていない場合は起動スクリプトの import をたどる。
+            entry = sources.map(function (source) {
+              var _a;
+              return (_a = source.match(entryPattern)) === null || _a === void 0 ? void 0 : _a[0];
+            }).find(Boolean);
+            if (entry) {
+              _context.n = 2;
+              break;
+            }
+            return _context.a(2, '');
+          case 2:
+            _context.n = 3;
+            return this.readScript(entry);
+          case 3:
+            _source = _context.v;
+            path = (_d = _source.match(new RegExp("[\"'](\\.\\/assets\\/startup-\\w+\\.js)[\"']"))) === null || _d === void 0 ? void 0 : _d[1];
+            if (path) {
+              _context.n = 4;
+              break;
+            }
+            return _context.a(2, '');
+          case 4:
+            startup = new URL(path, entry).href;
+          case 5:
+            _context.n = 6;
+            return this.readScript(startup);
+          case 6:
+            source = _context.v;
+            return _context.a(2, (_f = (_e = source.match(bearerPattern)) === null || _e === void 0 ? void 0 : _e[1]) !== null && _f !== void 0 ? _f : '');
+        }
+      }, _callee, this);
+    }));
+    function resolveBearerToken(_x, _x2) {
+      return _resolveBearerToken.apply(this, arguments);
     }
-  }
+    return resolveBearerToken;
+  }();
+  TokenExtractor.readScript = /*#__PURE__*/function () {
+    var _readScript = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2(url) {
+      var response;
+      return _regenerator().w(function (_context2) {
+        while (1) switch (_context2.n) {
+          case 0:
+            _context2.n = 1;
+            return fetch(url, {
+              credentials: 'omit',
+              redirect: 'error'
+            });
+          case 1:
+            response = _context2.v;
+            if (response.ok) {
+              _context2.n = 2;
+              break;
+            }
+            throw new Error("X script request failed (" + response.status + ")");
+          case 2:
+            return _context2.a(2, response.text());
+        }
+      }, _callee2);
+    }));
+    function readScript(_x3) {
+      return _readScript.apply(this, arguments);
+    }
+    return readScript;
+  }()
   /**
    * 絵文字の正規表現パターンを抽出
-   */;
+   */
+  ;
   TokenExtractor.extractEmojiRegexp = function extractEmojiRegexp(pageWindow) {
     if (pageWindow === void 0) {
       pageWindow = window;
@@ -439,18 +535,12 @@ var TokenExtractor = /*#__PURE__*/function () {
       for (var _iterator = _createForOfIteratorHelperLoose(candidateModules), _step; !(_step = _iterator()).done;) {
         var _step$value = _step.value,
           moduleMap = _step$value[1];
-        var entries = Object.entries(moduleMap);
-        var targetEntry = entries.find(function (_ref) {
-          var exportValue = _ref[1];
-          var content = String(exportValue !== null && exportValue !== void 0 ? exportValue : '');
-          return key instanceof RegExp ? key.test(content) : content.includes(key);
-        });
-        if (targetEntry) {
-          var exportValue = targetEntry[1];
-          var matchedData = String(exportValue !== null && exportValue !== void 0 ? exportValue : '').match(parameter);
-          if (matchedData === null || matchedData === void 0 ? void 0 : matchedData[1]) {
-            return matchedData[1];
-          }
+        for (var _i = 0, _Object$values = Object.values(moduleMap); _i < _Object$values.length; _i++) {
+          var value = _Object$values[_i];
+          var content = String(value !== null && value !== void 0 ? value : '');
+          if (key instanceof RegExp ? !key.test(content) : !content.includes(key)) continue;
+          var match = content.match(parameter);
+          if (match === null || match === void 0 ? void 0 : match[1]) return match[1];
         }
       }
       return '';
@@ -503,8 +593,8 @@ var TokenExtractor = /*#__PURE__*/function () {
         if (typeof moduleMap !== 'object' || moduleMap === null) {
           continue;
         }
-        for (var _i = 0, _Object$values = Object.values(moduleMap); _i < _Object$values.length; _i++) {
-          var exportValue = _Object$values[_i];
+        for (var _i2 = 0, _Object$values2 = Object.values(moduleMap); _i2 < _Object$values2.length; _i2++) {
+          var exportValue = _Object$values2[_i2];
           var content = String(exportValue !== null && exportValue !== void 0 ? exportValue : '');
           if (!content.includes('AudioSpaceById')) {
             continue;
@@ -523,10 +613,10 @@ var TokenExtractor = /*#__PURE__*/function () {
   return TokenExtractor;
 }();
 ;// ./src/api/twitterApi.ts
-function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i.return) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
-function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
-function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
-function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function twitterApi_regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return twitterApi_regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i.return) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (twitterApi_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, twitterApi_regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, twitterApi_regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), twitterApi_regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", twitterApi_regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), twitterApi_regeneratorDefine2(u), twitterApi_regeneratorDefine2(u, o, "Generator"), twitterApi_regeneratorDefine2(u, n, function () { return this; }), twitterApi_regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (twitterApi_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function twitterApi_regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } twitterApi_regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { twitterApi_regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, twitterApi_regeneratorDefine2(e, r, n, t); }
+function twitterApi_asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function twitterApi_asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { twitterApi_asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { twitterApi_asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 var AUTHENTICATED_TWEET_DETAIL_QUERY_ID = '-Ls3CrSQNo2fRKH6i6Na1A';
 var GUEST_TWEET_DETAIL_QUERY_ID = 'wqi5M7wZ7tW-X9S2t-Mqcg';
 var TwitterApiClient = /*#__PURE__*/function () {
@@ -543,9 +633,9 @@ var TwitterApiClient = /*#__PURE__*/function () {
   _proto.fetchTweetDetail =
   /*#__PURE__*/
   function () {
-    var _fetchTweetDetail = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee(tweetId) {
+    var _fetchTweetDetail = twitterApi_asyncToGenerator(/*#__PURE__*/twitterApi_regenerator().m(function _callee(tweetId) {
       var _t;
-      return _regenerator().w(function (_context) {
+      return twitterApi_regenerator().w(function (_context) {
         while (1) switch (_context.p = _context.n) {
           case 0:
             if (!this.isAuthenticated()) {
@@ -583,9 +673,9 @@ var TwitterApiClient = /*#__PURE__*/function () {
     return Boolean(this.tokens.bearerToken);
   };
   _proto.fetchAuthenticatedTweetDetail = /*#__PURE__*/function () {
-    var _fetchAuthenticatedTweetDetail = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2(tweetId) {
+    var _fetchAuthenticatedTweetDetail = twitterApi_asyncToGenerator(/*#__PURE__*/twitterApi_regenerator().m(function _callee2(tweetId) {
       var variables, features, fieldToggles, url, response;
-      return _regenerator().w(function (_context2) {
+      return twitterApi_regenerator().w(function (_context2) {
         while (1) switch (_context2.n) {
           case 0:
             variables = {
@@ -641,9 +731,9 @@ var TwitterApiClient = /*#__PURE__*/function () {
     return fetchAuthenticatedTweetDetail;
   }();
   _proto.fetchGuestTweetDetail = /*#__PURE__*/function () {
-    var _fetchGuestTweetDetail = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3(tweetId) {
+    var _fetchGuestTweetDetail = twitterApi_asyncToGenerator(/*#__PURE__*/twitterApi_regenerator().m(function _callee3(tweetId) {
       var guestToken, variables, features, fieldToggles, baseUrl, url, response;
-      return _regenerator().w(function (_context3) {
+      return twitterApi_regenerator().w(function (_context3) {
         while (1) switch (_context3.n) {
           case 0:
             _context3.n = 1;
@@ -721,9 +811,9 @@ var TwitterApiClient = /*#__PURE__*/function () {
     return fetchGuestTweetDetail;
   }();
   _proto.ensureGuestToken = /*#__PURE__*/function () {
-    var _ensureGuestToken = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee4() {
+    var _ensureGuestToken = twitterApi_asyncToGenerator(/*#__PURE__*/twitterApi_regenerator().m(function _callee4() {
       var guestToken;
-      return _regenerator().w(function (_context4) {
+      return twitterApi_regenerator().w(function (_context4) {
         while (1) switch (_context4.n) {
           case 0:
             if (!this.tokens.guestToken) {
@@ -747,9 +837,9 @@ var TwitterApiClient = /*#__PURE__*/function () {
     return ensureGuestToken;
   }();
   _proto.activateGuestSession = /*#__PURE__*/function () {
-    var _activateGuestSession = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee5() {
+    var _activateGuestSession = twitterApi_asyncToGenerator(/*#__PURE__*/twitterApi_regenerator().m(function _callee5() {
       var activationUrl, response, json;
-      return _regenerator().w(function (_context5) {
+      return twitterApi_regenerator().w(function (_context5) {
         while (1) switch (_context5.n) {
           case 0:
             activationUrl = this.getGuestActivationUrl();
@@ -797,9 +887,9 @@ var TwitterApiClient = /*#__PURE__*/function () {
   _proto.fetchAudioSpace =
   /*#__PURE__*/
   function () {
-    var _fetchAudioSpace = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee6(audioSpaceId, queryId) {
+    var _fetchAudioSpace = twitterApi_asyncToGenerator(/*#__PURE__*/twitterApi_regenerator().m(function _callee6(audioSpaceId, queryId) {
       var guestToken, variables, features, baseUrl, url, response, _t2;
-      return _regenerator().w(function (_context6) {
+      return twitterApi_regenerator().w(function (_context6) {
         while (1) switch (_context6.n) {
           case 0:
             if (!this.isAuthenticated()) {
@@ -885,9 +975,9 @@ var TwitterApiClient = /*#__PURE__*/function () {
   _proto.fetchVmapData =
   /*#__PURE__*/
   function () {
-    var _fetchVmapData = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee7(vmapUrl) {
+    var _fetchVmapData = twitterApi_asyncToGenerator(/*#__PURE__*/twitterApi_regenerator().m(function _callee7(vmapUrl) {
       var response, text, parser, xml, videoVariants, bitrates, lowestBitrate, targetVariant, videoUrl, _t3;
-      return _regenerator().w(function (_context7) {
+      return twitterApi_regenerator().w(function (_context7) {
         while (1) switch (_context7.p = _context7.n) {
           case 0:
             _context7.p = 0;
@@ -935,9 +1025,9 @@ var TwitterApiClient = /*#__PURE__*/function () {
     return fetchVmapData;
   }();
   _proto.makeRequest = /*#__PURE__*/function () {
-    var _makeRequest = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee8(url, options, allowGuestRetry, requestContext) {
+    var _makeRequest = twitterApi_asyncToGenerator(/*#__PURE__*/twitterApi_regenerator().m(function _callee8(url, options, allowGuestRetry, requestContext) {
       var requestUrl, extraHeaders, headers, forceGuest, requestInit, response, clonedResponse, payload, _t4, _t5, _t6;
-      return _regenerator().w(function (_context8) {
+      return twitterApi_regenerator().w(function (_context8) {
         while (1) switch (_context8.p = _context8.n) {
           case 0:
             if (options === void 0) {
@@ -1119,9 +1209,9 @@ var TwitterApiClient = /*#__PURE__*/function () {
     }).join('');
   };
   _proto.refreshGuestToken = /*#__PURE__*/function () {
-    var _refreshGuestToken = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee9() {
+    var _refreshGuestToken = twitterApi_asyncToGenerator(/*#__PURE__*/twitterApi_regenerator().m(function _callee9() {
       var guestToken, _t7;
-      return _regenerator().w(function (_context9) {
+      return twitterApi_regenerator().w(function (_context9) {
         while (1) switch (_context9.p = _context9.n) {
           case 0:
             if (!this.isAuthenticated()) {
@@ -2214,23 +2304,20 @@ var LoadingManager = /*#__PURE__*/function () {
     css.id = this.STYLE_ID;
     css.media = 'screen';
     css.type = 'text/css';
-    var rotateAnimation = ["." + this.LOADING_ID + " {", 'height: 20%;', 'width: 20%;', 'animation-timing-function: linear;', 'animation-name: rotate-circle;', 'animation-iteration-count: infinite;', 'animation-duration: 0.75s;', 'position: fixed;', 'left: 40%;', 'top: 40%;', '}'].join(' ');
+    var rotateAnimation = ["." + this.LOADING_ID + " {", 'height: 20%;', 'width: 20%;', 'animation-timing-function: linear;', 'animation-name: rotate-circle;', 'animation-iteration-count: infinite;', 'animation-duration: 0.75s;', 'position: fixed;', 'z-index: 2147483647;', 'pointer-events: none;', 'left: 40%;', 'top: 40%;', '}'].join(' ');
     var keyframes = ['@keyframes rotate-circle {', '0% { transform: rotate(0deg); }', '100% { transform: rotate(360deg); }', '}'].join(' ');
     var rules = document.createTextNode([rotateAnimation, keyframes].join('\n'));
     css.appendChild(rules);
     document.head.appendChild(css);
   };
   LoadingManager.createLoadingElement = function createLoadingElement() {
-    var reactRoot = document.querySelector('#react-root');
-    if (!reactRoot) {
-      console.warn('React root element not found');
-      return;
-    }
+    var _a;
+    var container = (_a = document.querySelector('#react-root')) !== null && _a !== void 0 ? _a : document.body;
     var circleArea = document.createElement('div');
     circleArea.classList.add(this.LOADING_ID);
     var svg = this.createSvgElement();
     circleArea.appendChild(svg);
-    reactRoot.appendChild(circleArea);
+    container.appendChild(circleArea);
   };
   LoadingManager.createSvgElement = function createSvgElement() {
     var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -2290,7 +2377,7 @@ var TwitterCopyBookmarklet = /*#__PURE__*/function () {
       runtimeOptions = {};
     }
     var _a;
-    this.version = (_a = "4.1.0") !== null && _a !== void 0 ? _a : 'development';
+    this.version = (_a = "4.1.1") !== null && _a !== void 0 ? _a : 'development';
     this.runtime = this.createRuntime(runtimeOptions);
     var settings = createSettings(avoidNgLevel);
     var domain = this.runtime.location.hostname;
@@ -2300,15 +2387,6 @@ var TwitterCopyBookmarklet = /*#__PURE__*/function () {
       isMobile: isMobile,
       domain: domain
     };
-    // 認証トークンの取得
-    var cookieTokens = TokenExtractor.extractTokensFromCookies(this.runtime.document);
-    var bearerToken = TokenExtractor.extractBearerToken(this.runtime.pageWindow);
-    if (!bearerToken) {
-      throw new Error('Bearer token not found');
-    }
-    this.apiClient = new TwitterApiClient(Object.assign({
-      bearerToken: bearerToken
-    }, cookieTokens), domain);
     this.textProcessor = new TextProcessor(this.options);
     this.urlProcessor = new UrlProcessor(this.options);
   }
@@ -2320,47 +2398,57 @@ var TwitterCopyBookmarklet = /*#__PURE__*/function () {
   /*#__PURE__*/
   function () {
     var _copyTweet = twitterCopy_asyncToGenerator(/*#__PURE__*/twitterCopy_regenerator().m(function _callee() {
-      var tweetId, apiResponse, tweetData, formattedTweet, _t;
+      var _this$runtime, location, pageWindow, document, tweetId, bearerToken, apiClient, apiResponse, tweetData, formattedTweet;
       return twitterCopy_regenerator().w(function (_context) {
         while (1) switch (_context.p = _context.n) {
           case 0:
-            tweetId = TokenExtractor.extractTweetId(this.runtime.location);
+            _context.p = 0;
+            _this$runtime = this.runtime, location = _this$runtime.location, pageWindow = _this$runtime.pageWindow, document = _this$runtime.document;
+            tweetId = TokenExtractor.extractTweetId(location);
             if (tweetId) {
               _context.n = 1;
               break;
             }
             throw new Error('Tweet ID not found in URL');
           case 1:
-            _context.p = 1;
             console.log("version: " + this.version);
-            // ツイートデータの取得
             _context.n = 2;
-            return this.apiClient.fetchTweetDetail(tweetId);
+            return TokenExtractor.resolveBearerToken(pageWindow, document);
           case 2:
+            bearerToken = _context.v;
+            if (bearerToken) {
+              _context.n = 3;
+              break;
+            }
+            throw new Error('Bearer token not found');
+          case 3:
+            apiClient = new TwitterApiClient(Object.assign({
+              bearerToken: bearerToken
+            }, TokenExtractor.extractTokensFromCookies(document)), this.options.domain);
+            _context.n = 4;
+            return apiClient.fetchTweetDetail(tweetId);
+          case 4:
             apiResponse = _context.v;
             tweetData = TweetParser.parseTweet(apiResponse, tweetId, false, this.options.ngSettings); // AudioSpaceの処理（引用ツイート内も含めて展開）
-            _context.n = 3;
-            return this.processAudioSpaces(tweetData);
-          case 3:
+            _context.n = 5;
+            return this.processAudioSpaces(tweetData, apiClient);
+          case 5:
             // ツイート文字列の生成
             formattedTweet = this.formatTweet(tweetData);
             console.log(formattedTweet);
             // クリップボードにコピー
-            _context.n = 4;
+            _context.n = 6;
             return this.runtime.writeClipboard(formattedTweet);
-          case 4:
-            this.runtime.loadingManager.stopLoading();
-            return _context.a(2, formattedTweet);
-          case 5:
-            _context.p = 5;
-            _t = _context.v;
-            this.runtime.loadingManager.stopLoading();
-            console.error('Failed to copy tweet:', _t);
-            throw _t;
           case 6:
+            return _context.a(2, formattedTweet);
+          case 7:
+            _context.p = 7;
+            this.runtime.loadingManager.stopLoading();
+            return _context.f(7);
+          case 8:
             return _context.a(2);
         }
-      }, _callee, this, [[1, 5]]);
+      }, _callee, this, [[0,, 7, 8]]);
     }));
     function copyTweet() {
       return _copyTweet.apply(this, arguments);
@@ -2384,8 +2472,7 @@ var TwitterCopyBookmarklet = /*#__PURE__*/function () {
     };
   };
   _proto.processAudioSpaces = /*#__PURE__*/function () {
-    var _processAudioSpaces = twitterCopy_asyncToGenerator(/*#__PURE__*/twitterCopy_regenerator().m(function _callee3(rootTweet) {
-      var _this = this;
+    var _processAudioSpaces = twitterCopy_asyncToGenerator(/*#__PURE__*/twitterCopy_regenerator().m(function _callee3(rootTweet, apiClient) {
       var queryId, cache, _populate;
       return twitterCopy_regenerator().w(function (_context3) {
         while (1) switch (_context3.n) {
@@ -2406,7 +2493,7 @@ var TwitterCopyBookmarklet = /*#__PURE__*/function () {
             cache = new Map();
             _populate = /*#__PURE__*/function () {
               var _ref = twitterCopy_asyncToGenerator(/*#__PURE__*/twitterCopy_regenerator().m(function _callee2(tweet) {
-                var _a, spaceId, audioSpace, response, _t2;
+                var _a, spaceId, audioSpace, response, _t;
                 return twitterCopy_regenerator().w(function (_context2) {
                   while (1) switch (_context2.p = _context2.n) {
                     case 0:
@@ -2428,7 +2515,7 @@ var TwitterCopyBookmarklet = /*#__PURE__*/function () {
                       }
                       _context2.p = 2;
                       _context2.n = 3;
-                      return _this.apiClient.fetchAudioSpace(spaceId, queryId);
+                      return apiClient.fetchAudioSpace(spaceId, queryId);
                     case 3:
                       response = _context2.v;
                       audioSpace = TweetParser.parseAudioSpace(response);
@@ -2438,8 +2525,8 @@ var TwitterCopyBookmarklet = /*#__PURE__*/function () {
                       break;
                     case 4:
                       _context2.p = 4;
-                      _t2 = _context2.v;
-                      console.warn("Failed to fetch AudioSpace data for " + spaceId + ":", _t2);
+                      _t = _context2.v;
+                      console.warn("Failed to fetch AudioSpace data for " + spaceId + ":", _t);
                     case 5:
                       if (audioSpace) {
                         tweet.audioSpace = Object.assign({}, audioSpace);
@@ -2456,7 +2543,7 @@ var TwitterCopyBookmarklet = /*#__PURE__*/function () {
                   }
                 }, _callee2, null, [[2, 4]]);
               }));
-              return function populate(_x2) {
+              return function populate(_x3) {
                 return _ref.apply(this, arguments);
               };
             }();
@@ -2467,13 +2554,13 @@ var TwitterCopyBookmarklet = /*#__PURE__*/function () {
         }
       }, _callee3, this);
     }));
-    function processAudioSpaces(_x) {
+    function processAudioSpaces(_x, _x2) {
       return _processAudioSpaces.apply(this, arguments);
     }
     return processAudioSpaces;
   }();
   _proto.formatTweet = function formatTweet(tweetData) {
-    var _this2 = this;
+    var _this = this;
     var _a;
     var emojiRegExp = TokenExtractor.extractEmojiRegexp(this.runtime.pageWindow);
     // ヘッダー行の作成
@@ -2532,7 +2619,7 @@ var TwitterCopyBookmarklet = /*#__PURE__*/function () {
     // 動画URL情報の表示（元のJS版のvideourl相当）
     if (tweetData.videoUrls) {
       tweetData.videoUrls.forEach(function (videoUrl) {
-        var processedVideoUrl = _this2.urlProcessor.processVideoUrl(videoUrl);
+        var processedVideoUrl = _this.urlProcessor.processVideoUrl(videoUrl);
         if (tweetData.text.indexOf(videoUrl) < 0 && result.indexOf(processedVideoUrl) < 0) {
           result += processedVideoUrl + '\n';
         }
@@ -2596,7 +2683,7 @@ var TwitterCopyBookmarklet = /*#__PURE__*/function () {
     return '';
   };
   _proto.formatAudioSpace = function formatAudioSpace(space) {
-    var _this3 = this;
+    var _this2 = this;
     var _a, _b;
     var isEnded = ['Ended', 'TimedOut'].includes(space.state);
     var tags = [];
@@ -2629,7 +2716,7 @@ var TwitterCopyBookmarklet = /*#__PURE__*/function () {
       lines.push(header);
     }
     var admins = ((_a = space.admins) !== null && _a !== void 0 ? _a : []).map(function (admin) {
-      var processedName = _this3.textProcessor.processText(admin.displayName);
+      var processedName = _this2.textProcessor.processText(admin.displayName);
       return processedName + " @" + admin.twitterScreenName;
     });
     var uniqueAdmins = Array.from(new Set(admins));
@@ -2637,7 +2724,7 @@ var TwitterCopyBookmarklet = /*#__PURE__*/function () {
       lines.push("\u30DB\u30B9\u30C8\uFF1A" + uniqueAdmins.join(', '));
     }
     var speakers = ((_b = space.speakers) !== null && _b !== void 0 ? _b : []).map(function (speaker) {
-      var processedName = _this3.textProcessor.processText(speaker.displayName);
+      var processedName = _this2.textProcessor.processText(speaker.displayName);
       return processedName + " @" + speaker.twitterScreenName;
     });
     var uniqueSpeakers = Array.from(new Set(speakers));
@@ -2653,9 +2740,9 @@ var TwitterCopyBookmarklet = /*#__PURE__*/function () {
     return lines.join('\n') + "\n";
   };
   _proto.formatMedia = function formatMedia(media) {
-    var _this4 = this;
+    var _this3 = this;
     return media.map(function (item) {
-      var processedUrl = _this4.urlProcessor.processImageUrl(item.url);
+      var processedUrl = _this3.urlProcessor.processImageUrl(item.url);
       var altText = item.altText ? item.altText + ' ' : '';
       return altText + processedUrl + '\n';
     }).join('');

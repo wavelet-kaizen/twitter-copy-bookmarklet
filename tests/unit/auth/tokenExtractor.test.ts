@@ -43,6 +43,32 @@ describe('TokenExtractor', () => {
   });
 
   describe('extractBearerToken', () => {
+    it('同じチャンク内の不完全な候補を飛ばして検索する', () => {
+      window.webpackChunk_twitter_responsive_web = [[[1], {
+        first: '"Bearer A"',
+        second: '\'Bearer AAAAAAAAAAAAAAAAAAAATEST%3D\''
+      }]];
+      expect(TokenExtractor.extractBearerToken()).toBe('Bearer AAAAAAAAAAAAAAAAAAAATEST%3D');
+    });
+
+    it('読み込み済みの公式 startup だけを参照する', async () => {
+      const url = 'https://abs.twimg.com/x-web/x-web/assets/startup-c123.js';
+      const pageWindow = {
+        performance: { getEntriesByType: () => [
+          { name: url.replace('abs.twimg.com', 'example.org') },
+          { name: url.replace('startup-', 'startup-vendor-') },
+          { name: url }
+        ] }
+      } as unknown as Window;
+      const request = fetch as jest.MockedFunction<typeof fetch>;
+      request.mockResolvedValueOnce({
+        ok: true, text: async () => '`Bearer AAAAAAAAAAAAAAAAAAAATEST%3D`'
+      } as Response);
+      await expect(TokenExtractor.resolveBearerToken(pageWindow, document))
+        .resolves.toBe('Bearer AAAAAAAAAAAAAAAAAAAATEST%3D');
+      expect(request).toHaveBeenCalledWith(url, { credentials: 'omit', redirect: 'error' });
+    });
+
     it('webpackモジュールからBearerトークンを抽出する', () => {
       (window as any).webpackChunk_twitter_responsive_web = [
         [

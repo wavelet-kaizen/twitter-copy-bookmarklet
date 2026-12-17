@@ -10,6 +10,10 @@ declare global {
   }
 }
 
+const bearerPattern = /["'`](Bearer A{6,}[a-zA-Z0-9%+_./=~-]+)["'`]/;
+const startupPattern = /^https:\/\/abs\.twimg\.com\/x-web\/x-web\/assets\/startup-\w+\.js$/;
+const entryPattern = /https:\/\/abs\.twimg\.com\/x-web\/x-web\/entry-client-[\w-]+\.js/;
+
 export class TokenExtractor {
   /**
    * CookieからTwitterの認証トークンを取得
@@ -32,17 +36,35 @@ export class TokenExtractor {
    * TwitterのJavaScriptバンドルからBearerトークンを抽出
    */
   static extractBearerToken(pageWindow: Window = window): string {
-    try {
-      return this.getModuleParameter(
-        undefined,
-        'Bearer A',
-        /[" ](Bearer AAAAAA[^"]+)"/,
-        pageWindow
-      );
-    } catch (error) {
-      console.error('Bearer token extraction failed:', error);
-      return '';
+    return this.getModuleParameter(undefined, 'Bearer A', bearerPattern, pageWindow);
+  }
+
+  static async resolveBearerToken(pageWindow: Window, documentRef: Document): Promise<string> {
+    const existing = this.extractBearerToken(pageWindow);
+    if (existing) return existing;
+
+    // x-web は ES モジュールとして startup を読み込む。
+    const resources = pageWindow.performance?.getEntriesByType?.('resource').map(item => item.name) ?? [];
+    const scripts = Array.from(documentRef.scripts, script => script.src || script.textContent || '');
+    const sources = [...resources, ...scripts];
+    let startup = sources.find(url => startupPattern.test(url));
+    if (!startup) {
+      // Resource Timing に記録が残っていない場合は起動スクリプトの import をたどる。
+      const entry = sources.map(source => source.match(entryPattern)?.[0]).find(Boolean);
+      if (!entry) return '';
+      const source = await this.readScript(entry);
+      const path = source.match(/["'](\.\/assets\/startup-\w+\.js)["']/)?.[1];
+      if (!path) return '';
+      startup = new URL(path, entry).href;
     }
+    const source = await this.readScript(startup);
+    return source.match(bearerPattern)?.[1] ?? '';
+  }
+
+  private static async readScript(url: string): Promise<string> {
+    const response = await fetch(url, { credentials: 'omit', redirect: 'error' });
+    if (!response.ok) throw new Error(`X script request failed (${response.status})`);
+    return response.text();
   }
 
   /**
@@ -99,21 +121,14 @@ export class TokenExtractor {
       const candidateModules = this.getCandidateModules(moduleName, pageWindow);
 
       for (const [, moduleMap] of candidateModules) {
-        const entries = Object.entries(moduleMap);
-        const targetEntry = entries.find(([, exportValue]) => {
-          const content = String(exportValue ?? '');
-          return key instanceof RegExp ? key.test(content) : content.includes(key as string);
-        });
-
-        if (targetEntry) {
-          const [, exportValue] = targetEntry;
-          const matchedData = String(exportValue ?? '').match(parameter);
-          if (matchedData?.[1]) {
-            return matchedData[1];
-          }
+        for (const value of Object.values(moduleMap)) {
+          const content = String(value ?? '');
+          if (key instanceof RegExp ? !key.test(content) : !content.includes(key)) continue;
+          const match = content.match(parameter);
+          if (match?.[1]) return match[1];
         }
       }
-      
+
       return '';
     } catch (error) {
       console.error('Module parameter extraction failed:', error);

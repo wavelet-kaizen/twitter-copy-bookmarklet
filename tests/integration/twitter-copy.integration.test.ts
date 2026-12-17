@@ -39,6 +39,7 @@ describe('Twitter Copy Bookmarklet Integration', () => {
   });
 
   afterEach(() => {
+    mockFetch.mockReset();
     jest.clearAllMocks();
     document.head.innerHTML = '';
     document.body.innerHTML = '';
@@ -46,7 +47,17 @@ describe('Twitter Copy Bookmarklet Integration', () => {
   });
 
   describe('基本的なツイートのコピー', () => {
-    it('シンプルなツイートを正しくコピーする', async () => {
+    it.each(['webpack', 'x-web'])('%s でシンプルなツイートを正しくコピーする', async mode => {
+      if (mode === 'x-web') {
+        window.webpackChunk_twitter_responsive_web = [];
+        document.body.innerHTML = '';
+        document.head.innerHTML = '<script>const entryHref="https://abs.twimg.com/x-web/x-web/entry-client-logged-out-c123.js"</script>';
+        mockFetch.mockResolvedValueOnce({
+          ok: true, text: async () => 'import{a}from"./assets/startup-c456.js"'
+        } as Response).mockResolvedValueOnce({
+          ok: true, text: async () => 'r.set(`Authorization`,`Bearer AAAAAAAAAAAAAAAAAAAATEST%2Fvalue%3D`)'
+        } as Response);
+      }
       const mockApiResponse = {
         data: {
           threaded_conversation_with_injections_v2: {
@@ -94,8 +105,16 @@ describe('Twitter Copy Bookmarklet Integration', () => {
         json: async () => mockApiResponse
       } as Response);
 
-      const bookmarklet = new TwitterCopyBookmarklet(0);
-      const result = await bookmarklet.copyTweet();
+      const pending = bootstrapBookmarklet(0);
+      expect(document.querySelector('.loading-circle-animation')).not.toBeNull();
+      const result = await pending;
+      expect(document.querySelector('.loading-circle-animation')).toBeNull();
+      if (mode === 'x-web') {
+        expect(mockFetch.mock.calls[1]?.[0]).toBe('https://abs.twimg.com/x-web/x-web/assets/startup-c456.js');
+        expect(mockFetch.mock.calls[2]?.[1]?.headers).toMatchObject({
+          authorization: 'Bearer AAAAAAAAAAAAAAAAAAAATEST%2Fvalue%3D'
+        });
+      }
 
       expect(result).toContain('テストユーザー @testuser');
       expect(result).toContain('これは統合テスト用のツイートです');
@@ -325,9 +344,9 @@ describe('Twitter Copy Bookmarklet Integration', () => {
       // webpackモックをクリアして空の状態に設定
       (global as any).window.webpackChunk_twitter_responsive_web = [];
 
-      expect(() => {
-        new TwitterCopyBookmarklet(0);
-      }).toThrow('Bearer token not found');
+      await expect(bootstrapBookmarklet(0)).rejects.toThrow('Bearer token not found');
+      expect(document.querySelector('.loading-circle-animation')).toBeNull();
+      expect(document.querySelector('#loading-circle-animation-style')).toBeNull();
     });
   });
 

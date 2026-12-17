@@ -21,7 +21,6 @@ export interface TwitterCopyRuntimeOptions {
 
 export class TwitterCopyBookmarklet {
   private version = process.env.APP_VERSION ?? 'development';
-  private apiClient: TwitterApiClient;
   private textProcessor: TextProcessor;
   private urlProcessor: UrlProcessor;
   private options: ProcessorOptions;
@@ -39,22 +38,6 @@ export class TwitterCopyBookmarklet {
       domain
     };
 
-    // 認証トークンの取得
-    const cookieTokens = TokenExtractor.extractTokensFromCookies(this.runtime.document);
-    const bearerToken = TokenExtractor.extractBearerToken(this.runtime.pageWindow);
-    
-    if (!bearerToken) {
-      throw new Error('Bearer token not found');
-    }
-
-    this.apiClient = new TwitterApiClient(
-      {
-        bearerToken,
-        ...cookieTokens
-      },
-      domain
-    );
-
     this.textProcessor = new TextProcessor(this.options);
     this.urlProcessor = new UrlProcessor(this.options);
   }
@@ -63,20 +46,24 @@ export class TwitterCopyBookmarklet {
    * ツイートをコピーする
    */
   async copyTweet(): Promise<string> {
-    const tweetId = TokenExtractor.extractTweetId(this.runtime.location);
-    if (!tweetId) {
-      throw new Error('Tweet ID not found in URL');
-    }
-
     try {
+      const { location, pageWindow, document } = this.runtime;
+      const tweetId = TokenExtractor.extractTweetId(location);
+      if (!tweetId) throw new Error('Tweet ID not found in URL');
+
       console.log(`version: ${this.version}`);
-      
-      // ツイートデータの取得
-      const apiResponse = await this.apiClient.fetchTweetDetail(tweetId);
+      const bearerToken = await TokenExtractor.resolveBearerToken(pageWindow, document);
+      if (!bearerToken) throw new Error('Bearer token not found');
+
+      const apiClient = new TwitterApiClient({
+        bearerToken,
+        ...TokenExtractor.extractTokensFromCookies(document)
+      }, this.options.domain);
+      const apiResponse = await apiClient.fetchTweetDetail(tweetId);
       const tweetData = TweetParser.parseTweet(apiResponse, tweetId, false, this.options.ngSettings);
 
       // AudioSpaceの処理（引用ツイート内も含めて展開）
-      await this.processAudioSpaces(tweetData);
+      await this.processAudioSpaces(tweetData, apiClient);
 
       // ツイート文字列の生成
       const formattedTweet = this.formatTweet(tweetData);
@@ -84,15 +71,9 @@ export class TwitterCopyBookmarklet {
       
       // クリップボードにコピー
       await this.runtime.writeClipboard(formattedTweet);
-      
-      this.runtime.loadingManager.stopLoading();
-      
       return formattedTweet;
-      
-    } catch (error) {
+    } finally {
       this.runtime.loadingManager.stopLoading();
-      console.error('Failed to copy tweet:', error);
-      throw error;
     }
   }
 
@@ -112,7 +93,7 @@ export class TwitterCopyBookmarklet {
     };
   }
 
-  private async processAudioSpaces(rootTweet: TweetData): Promise<void> {
+  private async processAudioSpaces(rootTweet: TweetData, apiClient: TwitterApiClient): Promise<void> {
     if (!this.containsAudioSpace(rootTweet)) {
       return;
     }
@@ -134,7 +115,7 @@ export class TwitterCopyBookmarklet {
         let audioSpace = cache.get(spaceId);
         if (!audioSpace) {
           try {
-            const response = await this.apiClient.fetchAudioSpace(spaceId, queryId);
+            const response = await apiClient.fetchAudioSpace(spaceId, queryId);
             audioSpace = TweetParser.parseAudioSpace(response);
             audioSpace.id = spaceId;
             cache.set(spaceId, audioSpace);

@@ -21,7 +21,7 @@ describe('bootstrapTampermonkey', () => {
     expect(loadingSpy).not.toHaveBeenCalled();
   });
 
-  it('コンストラクタが同期例外を投げてもローディングを停止する', async () => {
+  it('トークン取得に失敗してもローディングを停止する', async () => {
     Object.defineProperty(window, 'location', {
       value: {
         hostname: 'x.com',
